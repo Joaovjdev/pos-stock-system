@@ -14,11 +14,41 @@ export class StockRepository {
       return await existingProduct.save();
     }
 
-    // Cria novo produto se não existir
     return await Product.create(productData);
   }
 
   async getAllProducts(): Promise<IProduct[]> {
     return await Product.find({});
+  }
+
+  async getProductById(id: string): Promise<IProduct | null> {
+    return await Product.findById(id);
+  }
+
+  async updateProduct(
+    id: string,
+    productData: {
+      name: string;
+      quantity: number;
+    }
+  ): Promise<IProduct> {
+    const updatedProduct = await Product.findByIdAndUpdate(id, productData, {
+      new: true,
+      runValidators: true,
+    });
+
+    if (!updatedProduct) {
+      throw new Error(`Product with id ${id} not found`);
+    }
+
+    return updatedProduct;
+  }
+
+  async deleteProduct(id: string): Promise<IProduct> {
+    const deletedProduct = await Product.findByIdAndDelete(id);
+    if (!deletedProduct) {
+      throw new Error(`Product with id ${id} not found`);
+    }
+    return deletedProduct;
   }
 }

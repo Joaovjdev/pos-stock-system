@@ -4,7 +4,15 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "ts-node-dev --respawn --transpile-only src/index.ts"
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "ngrok": "ngrok http 3000",
+    "dev:ngrok": "concurrently \"npm run dev\" \"npm run ngrok\"",
+    "tunnel": "lt --port 3000 --subdomain caixa-system-api",
+    "tunnel:open": "lt --port 3000 --allow-invalid-cert",
+    "serveo": "ssh -R 80:localhost:3000 serveo.net -o StrictHostKeyChecking=no",
+    "dev:tunnel": "concurrently \"npm run dev\" \"npm run tunnel\"",
+    "dev:tunnel:open": "concurrently \"npm run dev\" \"npm run tunnel:open\"",
+    "dev:serveo": "concurrently \"npm run dev\" \"npm run serveo\""
   },
   "keywords": [],
   "author": "",
@@ -13,6 +21,9 @@
   "devDependencies": {
     "@types/express": "^5.0.3",
     "@types/node": "^24.3.0",
+    "concurrently": "^9.2.1",
+    "localtunnel": "^2.0.2",
+    "ngrok": "^5.0.0-beta.2",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.9.2"

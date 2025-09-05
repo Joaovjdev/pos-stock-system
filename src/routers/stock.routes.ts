@@ -6,11 +6,15 @@ import { validate } from "../middlewares/validate";
 const router = Router();
 
 router.post(
-  "/estoque/products",
+  "/stock/products",
   validate(productSchema),
   StockController.createProduct
 );
 
-router.get("/estoque/products", StockController.getAllProducts);
+router.get("/stock/products", StockController.getAllProducts);
+
+router.put("/stock/products/:id", StockController.updateProduct);
+
+router.delete("/stock/products/:id", StockController.deleteProduct);
 
 export default router;
